@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SkillCraft · Stopwatch</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Syne:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- Header -->
+  <header>
+    <div class="brand">
+      <div class="brand-icon">⏱</div>
+      <div>
+        <div class="brand-name">SkillCraft</div>
+        <div class="brand-sub">Stopwatch Pro</div>
+      </div>
+    </div>
+    <div class="lap-count-badge">Laps: <span id="lapCountBadge">0</span></div>
+  </header>
+
+  <!-- Clock -->
+  <div class="clock-wrapper">
+    <svg class="ring-svg" width="310" height="310" viewBox="0 0 310 310">
+      <circle class="ring-track" cx="155" cy="155" r="148"/>
+      <circle class="ring-progress" id="ringProgress" cx="155" cy="155" r="100"
+        transform="rotate(-90 155 155)"
+        style="r:148; stroke-dasharray: 930; stroke-dashoffset: 930;"/>
+    </svg>
+
+    <div class="clock-face">
+      <div class="time-display" id="timeDisplay">00:00:00</div>
+      <div class="ms-display" id="msDisplay">.000</div>
+      <div class="status-label" id="statusLabel">Ready</div>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div class="controls">
+    <!-- Lap -->
+    <button class="btn btn-secondary btn-lap" id="btnLap" disabled onclick="recordLap()" title="Lap (L)">
+      <span class="btn-icon">⊕</span>
+      <span class="btn-label">Lap</span>
+    </button>
+
+    <!-- Start/Pause -->
+    <button class="btn btn-main" id="btnMain" onclick="toggleStartPause()" title="Start/Pause (Space)">
+      Start
+    </button>
+
+    <!-- Reset -->
+    <button class="btn btn-secondary btn-reset" id="btnReset" disabled onclick="resetTimer()" title="Reset (R)">
+      <span class="btn-icon">↺</span>
+      <span class="btn-label">Reset</span>
+    </button>
+  </div>
+
+  <!-- Lap Panel -->
+  <div class="lap-panel">
+    <div class="lap-header">
+      <div>#</div>
+      <div>Lap Time</div>
+      <div>Split</div>
+      <div>Tag</div>
+    </div>
+
+    <div class="lap-list" id="lapList">
+      <div class="lap-empty" id="lapEmpty">
+        <span class="empty-icon">🏁</span>
+        Start the stopwatch and press <strong>Lap</strong> to record intervals
+      </div>
+    </div>
+
+    <div class="lap-footer" id="lapFooter" style="display:none;">
+      <div class="stat">
+        <div class="stat-val" id="statBest">—</div>
+        <div class="stat-label">Best Lap</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val" id="statAvg">—</div>
+        <div class="stat-label">Average</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val" id="statWorst">—</div>
+        <div class="stat-label">Worst Lap</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
